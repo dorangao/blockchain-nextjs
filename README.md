@@ -1,40 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Blockchain System with Next.js
+
+A simple blockchain proof-of-concept built entirely in a **Next.js** application. This system demonstrates basic trade handling, mining (Proof of Work), and a frontend for user interaction.
+
+## Table of Contents
+- [Introduction](#introduction)
+- [Features](#features)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Usage](#usage)
+    - [1. Add a Transaction](#1-add-a-transaction)
+    - [2. Mine Pending Transactions](#2-mine-pending-transactions)
+    - [3. View the Blockchain](#3-view-the-blockchain)
+- [Deployment](#deployment)
+- [Further Enhancements](#further-enhancements)
+- [License](#license)
+
+---
+
+## Introduction
+
+This project demonstrates how a blockchain can be integrated into a single **Next.js** application, serving both as the backend (via API routes) and a React-based frontend. The blockchain implements:
+- **Transactions** (trade handling)
+- **Proof of Work** for mining
+- **Blocks** that contain a list of transactions
+- **Rewards** for mining blocks
+
+## Features
+
+1. **Single Next.js App**: All logic — from backend APIs to frontend — is contained in one repository.
+2. **Blockchain Classes**: A `Blockchain` class that holds the chain, performs validation, and handles pending transactions.
+3. **API Routes**:
+    - `/api/transaction` to add transactions
+    - `/api/mine` to mine a new block
+    - `/api/chain` to retrieve the entire blockchain
+4. **Frontend**: A simple React interface (in `pages/index.tsx`) for interacting with the blockchain.
+
+## Project Structure
+
+```
+blockchain-nextjs/
+├─ pages/
+│  ├─ api/
+│  │  ├─ blockchain.js   // Blockchain logic (Block, Transaction, Blockchain classes)
+│  │  ├─ transaction.js  // POST endpoint to add transactions
+│  │  ├─ mine.js         // GET endpoint to mine pending transactions
+│  │  └─ chain.js        // GET endpoint to fetch the current chain
+│  ├─ _app.tsx           // Next.js app configuration
+│  └─ index.tsx          // Frontend UI for interacting with the blockchain
+├─ public/
+├─ package.json
+├─ tsconfig.json
+└─ ...
+```
 
 ## Getting Started
 
-First, run the development server:
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/your-username/blockchain-nextjs.git
+   cd blockchain-nextjs
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+   *Or use `yarn install`, depending on your preference.*
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+   Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+### 1. Add a Transaction
+- Go to `http://localhost:3000`.
+- Enter a sender address, receiver address, and amount.
+- Click **Add Transaction**.
+  This calls the `/api/transaction` endpoint and saves the transaction in the `pendingTransactions` array.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+### 2. Mine Pending Transactions
+- Enter a **Miner Address** (where mining rewards will be sent).
+- Click **Mine Block**.
+  The server attempts to mine a new block (solving the Proof of Work puzzle). Once complete, it’s added to the chain, and the pending transactions are cleared and replaced with a reward transaction for the miner.
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. View the Blockchain
+- The homepage displays the current chain:
+    - **Block Index**
+    - **Hash** and **Previous Hash**
+    - **Transaction Details** within each block
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+Deploying to production is straightforward using **Vercel**:
+1. Install the **Vercel CLI** if you haven't already:
+   ```bash
+   npm install -g vercel
+   ```
+2. Run the deployment command:
+   ```bash
+   vercel
+   ```
+3. Follow the prompts to deploy your Next.js application. Once complete, Vercel provides a unique domain where your blockchain app is accessible.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+## Further Enhancements
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Real-Time P2P**: Add WebSocket connections among multiple nodes to broadcast newly mined blocks or transactions in real time.
+- **Advanced Consensus**: Experiment with other algorithms like **Proof of Stake** or **Raft**.
+- **Smart Contracts**: Implement code-based contracts that execute automatically when conditions are met.
+- **Security**: Add input validations, additional checks, and cryptographic signatures to ensure only authorized parties can modify the chain.
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is provided under the [MIT License](LICENSE). Feel free to fork, modify, and share as needed!
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
